@@ -52,7 +52,7 @@ namespace ShadersAndSystems.Water.Editor
                 UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(renderer.gameObject.scene);
             }
             var scene = UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene();
-            if (scene.isDirty && scene.path == "Assets/Scenes/WaterDemo.unity")
+            if (scene.isDirty && scene.path == "Assets/Scenes/WaterToon.unity")
                 UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
             Debug.Log("Shared 256px caustics/foam lookup installed in both water renderers.");

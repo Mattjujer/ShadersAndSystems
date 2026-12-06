@@ -1,7 +1,7 @@
 AGUA TOON — FLOTACION E INTERACCIONES (Unity 6 / URP 17)
 
 PROBAR
-Abrir Assets/Scenes/WaterDemo.unity y pulsar Play.
+Abrir Assets/Scenes/WaterToon.unity y pulsar Play.
 La balsa se mueve sola y deja ondas/espuma; la caja y la boya flotan.
 La estela de movimiento tiene dos brazos en V que se abren y se fragmentan;
 queda anclada al recorrido y se disuelve aun cuando la balsa se detiene/gira.

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2403f3375bad4a44ae8a078bce524d8, type: 3}
+  m_Name: Overcast
+  m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Sky.ToonWeatherPreset
+  displayName: Gris
+  skyMaterial: {fileID: 2100000, guid: 86dcfc5711b8643c28a7a70d3bce7277, type: 2}
+  zenith: {r: 0.42, g: 0.49, b: 0.6, a: 1}
+  horizon: {r: 0.68, g: 0.73, b: 0.79, a: 1}
+  ground: {r: 0.4, g: 0.46, b: 0.53, a: 1}
+  cloudLight: {r: 0.8, g: 0.84, b: 0.89, a: 1}
+  cloudShadow: {r: 0.34, g: 0.41, b: 0.53, a: 1}
+  sunColor: {r: 0.87, g: 0.93, b: 1, a: 1}
+  coverage: 0.88
+  density: 1.8
+  sunVisibility: 0.12
+  sunRotation: {x: 32, y: 210, z: 0}
+  sunIntensity: 0.7
+  ambientColor: {r: 0.45, g: 0.49, b: 0.56, a: 1}
+  fogColor: {r: 0.59, g: 0.66, b: 0.74, a: 1}
+  fogDensity: 0.0018
+  clouds:
+    amount: 1
+    size: 1
+    bottom: 90
+    thickness: 85
+    scale: 0.0025
+    deformation: 0.9
+    deformationSpeed: 1
+    edgeSoftness: 0.085
+    shadowStrength: 0.82
+  cloudSettingsVersion: 1
+  wind: {x: 3.3, y: 1.1}
+  rainRate: 0

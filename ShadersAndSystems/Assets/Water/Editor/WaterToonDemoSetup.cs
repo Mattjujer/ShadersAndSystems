@@ -11,7 +11,7 @@ namespace ShadersAndSystems.Water.Editor
         {
             if (Application.isPlaying) { Debug.LogWarning("Stop Play before configuring the demo."); return; }
             var water = Object.FindAnyObjectByType<WaterSurface>();
-            if (!water || !water.material) { Debug.LogError("Open WaterDemo first."); return; }
+            if (!water || !water.material) { Debug.LogError("Open WaterToon first."); return; }
             InstallSplashes(water);
             var material = water.material;
             if (!AssetDatabase.LoadAssetAtPath<Material>("Assets/Water/Demo/Water_Realistic.mat"))
@@ -97,7 +97,7 @@ namespace ShadersAndSystems.Water.Editor
         {
             if (Application.isPlaying) { Debug.LogWarning("Stop Play before installing splashes."); return; }
             var water = Object.FindAnyObjectByType<WaterSurface>();
-            if (!water) { Debug.LogError("Open WaterDemo first."); return; }
+            if (!water) { Debug.LogError("Open WaterToon first."); return; }
             InstallSplashes(water);
             PrefabUtility.SaveAsPrefabAsset(water.gameObject, "Assets/Water/Demo/Water.prefab");
             EditorSceneManager.MarkSceneDirty(water.gameObject.scene);

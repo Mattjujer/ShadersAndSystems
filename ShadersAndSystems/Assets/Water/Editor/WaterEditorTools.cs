@@ -12,7 +12,7 @@ namespace ShadersAndSystems.Water.Editor
     public static class WaterEditorTools
     {
         const string DemoFolder = "Assets/Water/Demo";
-        const string ScenePath = "Assets/Scenes/WaterDemo.unity";
+        const string ScenePath = "Assets/Scenes/WaterToon.unity";
 
         [MenuItem("Tools/Water/Create demo scene")]
         public static void CreateDemo()
@@ -141,15 +141,14 @@ namespace ShadersAndSystems.Water.Editor
             BakeEnvironment(probe);
             EditorSceneManager.SaveScene(scene, ScenePath);
             // Keep the original sample scene available and make this demo the playable entry point.
-            EditorBuildSettings.scenes = new[]
-            {
-                new EditorBuildSettingsScene(ScenePath, true),
-                new EditorBuildSettingsScene("Assets/Scenes/SampleScene.unity", true)
-            };
+            var buildScenes = new System.Collections.Generic.List<EditorBuildSettingsScene> { new EditorBuildSettingsScene(ScenePath, true) };
+            foreach (var entry in EditorBuildSettings.scenes)
+                if (entry.path != ScenePath) buildScenes.Add(entry);
+            EditorBuildSettings.scenes = buildScenes.ToArray();
             AssetDatabase.SaveAssets();
             Selection.activeGameObject = water.gameObject;
             SceneView.lastActiveSceneView?.LookAt(new Vector3(0, 0, 5), Quaternion.Euler(18, 0, 0), 30);
-            Debug.Log("Water demo ready: Assets/Scenes/WaterDemo.unity. Play, then Tab to dive.");
+            Debug.Log("Water demo ready: Assets/Scenes/WaterToon.unity. Play, then Tab to dive.");
             WaterToonDemoSetup.Apply();
         }
 

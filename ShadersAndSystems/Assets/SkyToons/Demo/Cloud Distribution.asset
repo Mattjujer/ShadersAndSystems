@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3009ea9fc94c64413b890d6df250aa7c, type: 3}
+  m_Name: Cloud Distribution
+  m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Sky.ToonCloudDistribution
+  seed: 74039
+  groupCount: 24
+  minimumSeparation: 19

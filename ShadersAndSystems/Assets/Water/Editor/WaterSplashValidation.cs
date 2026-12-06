@@ -43,7 +43,7 @@ namespace ShadersAndSystems.Water.Editor
                     water = UnityEngine.Object.FindAnyObjectByType<WaterSurface>();
                     splashes = water ? water.splashes : null;
                     motor = UnityEngine.Object.FindAnyObjectByType<WaterDemoFloater>();
-                    if (!water || !splashes || !motor) throw new InvalidOperationException("Install toon splashes in WaterDemo first.");
+                    if (!water || !splashes || !motor) throw new InvalidOperationException("Install toon splashes in WaterToon first.");
                     motorWasEnabled = motor.enabled;
                     raft = motor.GetComponent<Rigidbody>();
                     crate = GameObject.Find("Floating crate")?.GetComponent<Rigidbody>();

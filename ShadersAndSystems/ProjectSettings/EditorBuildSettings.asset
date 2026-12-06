@@ -6,7 +6,10 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/WaterDemo.unity
+    path: Assets/Scenes/SkyToons.unity
+    guid: d474fac4b3e144d5ca8adbe5bf2f7570
+  - enabled: 1
+    path: Assets/Scenes/WaterToon.unity
     guid: ae7b6878de55745abaa03b6c12d40f4f
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
