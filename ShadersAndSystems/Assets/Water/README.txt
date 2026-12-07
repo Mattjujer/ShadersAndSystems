@@ -13,20 +13,27 @@ Al entrar al agua aparece un estallido de gotas toon. A velocidad alta la
 balsa lanza spray por ambos lados de la proa; el balanceo leve no lo activa.
 
 ESTETICA
-Water.mat usa ShadersAndSystems/Water Toon: tres bandas de profundidad,
-colores azul/turquesa, crestas claras, destellos graficos y espuma blanca.
-Los destellos son trazos finos de pocos centimetros de ancho, fragmentados
-en espacio de mundo sin mosaico. Dos campos de ondulaciones se cruzan y
-deforman los trazos: aparecen, cambian de forma y se deshacen con el oleaje.
-Las crestas tambien usan acentos finos; el detalle subpixel pierde intensidad
-al alejarse para evitar filas repetidas y parpadeo.
+Water.mat usa ShadersAndSystems/Water Toon con la paleta azul/turquesa original.
+La superficie toma una lectura mas ilustrada: uniones suaves entre zonas de
+profundidad, destellos blancos aislados y bordes de espuma mas graficos.
+Los acentos son pequenos ovalos alargados, con posicion, tamano y ciclo de
+vida propios en espacio de mundo, sin una textura de reflejos repetida.
+El detalle subpixel pierde intensidad al alejarse para evitar parpadeo.
+La espuma combina un borde blanco irregular y una base sutil derivada de
+los mismos colores del agua; conserva fragmentos sueltos fuera del borde.
+Illustrated surface glints ajusta los acentos; Graphic contact rim controla
+la linea blanca; Soft depth transitions suaviza el paso entre profundidades.
 Crest strength, shallow transparency y soft environment reflection ajustan
 la lectura del agua. Moving object foam controla la espuma de las estelas.
 Shore wash reach/coverage controlan la espuma de la orilla. La profundidad
 y la pendiente del receptor delimitan una franja que avanza con la crecida,
 retrocede y pierde cobertura al caer la ola, dejando fragmentos dispersos.
-El contacto de rocas/pilares usa un borde estrecho con cobertura variable,
-sin rellenar de blanco todo el interior de su huella aproximada.
+El contacto de primitivas usa su forma local y la transformacion completa:
+rocas elipsoidales, cajas, cilindros y capsulas, incluso girados o con escala
+no uniforme y padres transformados. El contorno se evalua a la altura real
+de la superficie desplazada. Las rocas no reciben tambien lavado de orilla;
+se evita el segundo reborde alejado. El suavizado del borde esta acotado.
+Las mallas no reconocidas usan la profundidad visible, sin anillos inventados.
 Se conservan las causticas, la densidad submarina y el cielo difuso al mirar
 hacia arriba. El material anterior queda en Water_Realistic.mat.
 Las causticas son la luz concentrada por las olas sobre el fondo: focos
@@ -52,7 +59,8 @@ Impact speed threshold y Spray speed threshold ajustan las salpicaduras.
 La entrada usa la parte inferior del collider, velocidad relativa al agua
 y un margen de salida para evitar repetir estallidos al rozar una ola.
 Agregar WaterFoamContact al renderer para espuma de contacto alrededor del
-objeto: Spherical para una boya/roca, desactivado para caja/pilar vertical.
+objeto. Shape=Auto detecta las primitivas; DepthOnly usa la profundidad real
+para mallas propias. Elegir una forma explicita solo si coincide con la malla.
 Prefabs reutilizables: FloatingCrate, FloatingBuoy y FloatingRaft en Demo/.
 
 RENDIMIENTO
@@ -73,6 +81,9 @@ Vida de menos de un segundo; enfriamiento por objeto y spray cada 0.12 s.
 El shader dibuja gotas sin texturas y las recorta al volver a la superficie.
 No hay consultas fisicas por particula, luces, sombras ni trails adicionales.
 Los 16 contactos de espuma mas cercanos tambien tienen descarte espacial.
+Un radio conservador solo descarta trabajo; no se dibuja como espuma.
+Matrices y limites se envian en buffers fijos; sin texturas, raycasts,
+particulas ni pases adicionales. Ambos shaders comparten WaterContacts.hlsl.
 Causticas y espuma comparten una textura periodica de 256px con mipmaps.
 El lavado de orilla reutiliza profundidad y lookup: una lectura adicional
 solo cerca del borde, sin particulas, mallas de espuma ni pases nuevos.
@@ -80,9 +91,10 @@ Las causticas conservan dos lecturas del lookup y el pase submarino existente.
 Los halos y el supersampling se calculan solo al hornearlos en el editor;
 no se generan ruido, texturas ni particulas adicionales durante el juego.
 La reflexion del entorno usa una probe precalculada; el look toon evita GGX.
-Tres evaluaciones de ruido con gradiente (una amplia y dos de ondulacion)
-generan los trazos, sin texturas ni pases adicionales; solo modifican el
-sombreado superficial. El ancho se filtra segun el tamano de pixel en mundo.
+Una evaluacion amplia de ruido con gradiente y un hash por celda generan
+los acentos ilustrados, sin texturas ni pases adicionales. La forma de los
+destellos se filtra segun el tamano de pixel en mundo. Se conservan las
+mismas ondas fisicas, flotacion, estelas, salpicaduras y vista submarina.
 No se midieron FPS en hardware movil: PC/Forward+ y Mobile/Forward se
 comprueban como perfiles del editor con Metal.
 
@@ -90,13 +102,23 @@ LIMITES
 Es una aproximacion para juego, no una simulacion hidrodinamica completa.
 Mantener el agua horizontal y a escala 1; dimensionarla mediante Size.
 Evitar superponer volumenes. Las estelas mas antiguas se reciclan si se
-alcanza el limite; la espuma de contactos circulares aproxima la silueta.
+alcanza el limite. Las primitivas usan un campo analitico; el detalle facetado
+puede diferir unos centimetros del contorno ideal. Las mallas propias usan
+profundidad y no generan un contorno analitico completo fuera de su proyeccion.
 Los reflejos de objetos dinamicos y la refraccion de transparencias no se
 actualizan en tiempo real. Recalcular la probe si cambia el entorno estatico.
 En un renderer nuevo agregar UnderwaterRendererFeature con Underwater.shader
 asignado y WaterPatterns.png en Water Pattern; habilitar profundidad/color.
 
 HERRAMIENTAS
+Tools > Water > Validate contact geometry verifica intersecciones de las mallas
+con el agua, escalas/rotaciones y padres transformados; captura Shore rockTest
+a dos tiempos, desde arriba y de costado, en PC/Mobile y ambos shaders.
+Resultados: Logs/WaterValidation/ContactRegression/.
+Tools > Water > Apply illustrated surface style: aplica los tres controles
+del estilo ilustrado sin modificar colores, oleaje ni objetos de la escena.
+Capture illustrated surface style: compara bordes/destellos con versiones
+desactivadas y captura costa/superficie en PC y Mobile (Logs/WaterValidation/Illustrated).
 Tools > Water > Apply toon and floating demo: aplica el estilo y los ejemplos.
 Tools > Water > Install toon splashes: agrega el pool a una demo existente.
 Tools > Water > Create demo scene: reconstruye la demo completa.

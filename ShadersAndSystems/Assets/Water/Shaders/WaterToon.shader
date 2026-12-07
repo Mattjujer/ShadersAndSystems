@@ -7,6 +7,9 @@ Shader "ShadersAndSystems/Water Toon"
         _DeepColor ("Deep blue", Color) = (0.025, 0.25, 0.52, 1)
         _CrestColor ("Wave crest color", Color) = (0.54, 0.94, 0.96, 1)
         _CrestStrength ("Graphic wave crests", Range(0, 1)) = 0.5
+        _SurfaceGlintStrength ("Illustrated surface glints", Range(0, 1)) = 0.85
+        _ContactRimStrength ("Graphic contact rim", Range(0, 1)) = 0.85
+        _DepthBlend ("Soft depth transitions", Range(0, 1)) = 0.8
         _ReflectionStrength ("Soft environment reflection", Range(0, 1)) = 0.18
         _Transparency ("Shallow transparency", Range(0, 0.5)) = 0.16
         _FoamWidth ("Contact foam width (metres)", Range(0.01, 1.5)) = 0.5
@@ -65,16 +68,19 @@ Shader "ShadersAndSystems/Water Toon"
                 half4 _ShallowColor, _MiddleColor, _DeepColor, _CrestColor, _UnderwaterColor;
                 float4 _Absorption;
                 float _CrestStrength, _ReflectionStrength, _Transparency;
+                float _SurfaceGlintStrength, _ContactRimStrength, _DepthBlend;
                 float _FoamWidth, _FoamStrength, _FoamScale, _FoamSpeed, _WakeFoamStrength;
                 float _ShoreFoamWidth, _ShoreFoamStrength;
                 float _CausticsStrength, _CausticsScale, _CausticsSpeed, _CausticsDepthFade;
                 float _UnderwaterDensity, _UnderwaterBrightness, _UnderwaterSkyBlur, _Density;
                 float _WaveHeight, _WaveLength, _WaveSpeed, _WaterTime;
                 float4 _FoamContacts[16], _FoamContactBounds;
+                float4 _FoamContactLocalX[16], _FoamContactLocalY[16], _FoamContactLocalZ[16], _FoamContactVertical[16];
                 int _FoamContactCount;
                 float4 _InteractionRipples[24], _InteractionShapes[24], _RippleBounds, _RippleSettings;
                 int _InteractionRippleCount;
             CBUFFER_END
+            #include "WaterContacts.hlsl"
 
             struct Attributes { float4 positionOS : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct Varyings
@@ -166,7 +172,7 @@ Shader "ShadersAndSystems/Water Toon"
                 float shoreReceiver = smoothstep(0.45, 0.75, abs(receiverNormal.y));
                 float shoreDistance = abs(dot(input.positionWS - receiver, receiverNormal))
                     / max(length(receiverNormal.xz), 0.12);
-                float shoreAA = max(fwidth(shoreDistance), 0.02);
+                float shoreAA = clamp(fwidth(shoreDistance),0.01,0.08);
                 #if defined(_MAIN_LIGHT_SHADOWS_SCREEN)
                     float4 shadowCoord = float4(uv, 0, 1);
                 #else
@@ -176,9 +182,12 @@ Shader "ShadersAndSystems/Water Toon"
                 half3 color;
                 if (above)
                 {
-                    // Three deliberately readable color bands instead of physical absorption/GGX.
-                    color = lerp(_ShallowColor.rgb, _MiddleColor.rgb, smoothstep(1.05, 1.55, depth));
-                    color = lerp(color, _DeepColor.rgb, smoothstep(4.6, 5.4, depth));
+                    // Keep the authored palette, with softer joins between depth bands.
+                    // Vertical receivers do not paint bright turquoise columns below pillars.
+                    float colorDepth = depth+_DepthBlend*(1-shoreReceiver)*1.25;
+                    float shallowBlend = smoothstep(lerp(1.05,0.65,_DepthBlend),lerp(1.55,2.25,_DepthBlend),colorDepth);
+                    color = lerp(_ShallowColor.rgb,_MiddleColor.rgb,shallowBlend);
+                    color = lerp(color,_DeepColor.rgb,smoothstep(lerp(4.6,3.7,_DepthBlend),lerp(5.4,6.4,_DepthBlend),colorDepth));
                     float lightingBand = smoothstep(0.55, 0.62, saturate(dot(normal, sun.direction)));
                     color *= (0.88 + lightingBand * 0.12) * lerp(0.76, 1, sun.shadowAttenuation);
                     color = lerp(color, SampleSceneColor(uv) * _ShallowColor.rgb,
@@ -186,95 +195,73 @@ Shader "ShadersAndSystems/Water Toon"
                     float2 windPosition = float2(dot(input.positionWS.xz, float2(0.94, 0.342)),
                         dot(input.positionWS.xz, float2(-0.342, 0.94)));
                     float3 broad = ReflectionNoise(windPosition * 0.115 + float2(0.027, -0.019) * time);
-                    // Two short, stretched ripple fields travel in different directions. Their
-                    // interference reshapes and dissolves the glints instead of sliding one mask.
-                    float2 detailPosition = windPosition * float2(1.65, 5.4) + broad.yz * 0.65
-                        + float2(-0.18, 0.72) * time;
-                    float2 crossPosition = float2(windPosition.x * 2.1 + windPosition.y * 0.35,
-                        windPosition.y * 4.1 - windPosition.x * 0.55) - broad.yz * 0.45
-                        + float2(0.19, -0.55) * time + float2(37.4, 16.8);
-                    float3 detail = ReflectionNoise(detailPosition);
-                    float3 crossing = ReflectionNoise(crossPosition);
-                    float footprint = max(max(length(ddx(detailPosition)), length(ddy(detailPosition))),
-                        max(length(ddx(crossPosition)), length(ddy(crossPosition))));
-                    float resolvedDetail = 1 - smoothstep(0.45, 1.35, footprint);
-                    float distant = smoothstep(18, 90, distance(_WorldSpaceCameraPos, input.positionWS));
-                    float rippleField = detail.x * 0.7 + crossing.x * 0.3;
-                    float2 rippleGradient = detail.yz * float2(1.65, 5.4) * 0.7
-                        + float2(crossing.y * 2.1 - crossing.z * 0.55,
-                            crossing.y * 0.35 + crossing.z * 4.1) * 0.3;
-                    // Small shading ripples vary the reflected light independently of the three
-                    // displacement waves. The physical surface and buoyancy keep the same waves.
-                    float2 windSlope = float2(dot(slope, float2(0.94, 0.342)), dot(slope, float2(-0.342, 0.94)));
-                    float2 reflectionSlope = windSlope * lerp(1, 0.55, distant)
-                        + broad.yz * 0.08 + rippleGradient * float2(0.012, 0.018) * resolvedDetail;
-                    float3 reflectionNormal = normalize(float3(-reflectionSlope.x * 0.94 + reflectionSlope.y * 0.342,
-                        1, -reflectionSlope.x * 0.342 - reflectionSlope.y * 0.94));
+                    // The broad analytic field softly varies the environment normal. Individual
+                    // white accents below replace the dense, hairline reflection contours.
+                    float2 windSlope = float2(dot(slope,float2(0.94,0.342)),dot(slope,float2(-0.342,0.94)));
+                    float distant = smoothstep(18,90,distance(_WorldSpaceCameraPos,input.positionWS));
+                    float2 reflectionSlope = windSlope*lerp(0.85,0.5,distant)+broad.yz*0.045;
+                    float3 reflectionNormal = normalize(float3(-reflectionSlope.x*0.94+reflectionSlope.y*0.342,
+                        1,-reflectionSlope.x*0.342-reflectionSlope.y*0.94));
                     half3 environment = GlossyEnvironmentReflection(reflect(-view, reflectionNormal), input.positionWS,
                         lerp(0.36, 0.52, distant), 1, uv);
                     float reflectionFresnel = pow(1 - saturate(dot(reflectionNormal, view)), 3);
                     color = lerp(color, environment, _ReflectionStrength * (0.2 + 0.8 * reflectionFresnel));
 
-                    // Distance to a thin ripple contour, in metres. Dividing by the gradient
-                    // prevents flat parts of the noise from swelling into large white patches.
-                    float contourDistance = abs(rippleField - (0.5 + (broad.x - 0.5) * 0.12))
-                        / max(length(rippleGradient), 0.35);
-                    float halfWidth = lerp(0.012, 0.025, broad.x);
-                    float contourAA = max(fwidth(contourDistance), 0.002);
-                    float streak = (1 - smoothstep(max(0, halfWidth - contourAA), halfWidth + contourAA, contourDistance))
-                        * halfWidth / (halfWidth + contourAA);
-                    // Keep mostly horizontal pieces and dissolve their ends, so contour bends
-                    // cannot join into long outlines or closed, map-like loops.
-                    float alignment = abs(rippleGradient.y) / max(length(rippleGradient), 0.35);
-                    float packet = smoothstep(0.42, 0.7, crossing.x)
-                        * smoothstep(0.72, 0.94, alignment) * smoothstep(0.25, 0.85, abs(detail.z));
-                    streak *= packet * resolvedDetail;
+                    // Sparse, irregularly placed ellipses in unwrapped world space. Each point
+                    // has its own position, length and lifetime, without repeating a texture tile.
+                    float2 sparklePosition = windPosition*0.6+broad.yz*0.055+float2(0.014,-0.009)*time;
+                    float4 scatter = ReflectionHash(floor(sparklePosition)*float2(19,31)+float2(2047,-811));
+                    float2 centre = lerp(0.12,0.88,scatter.xy);
+                    float2 local = frac(sparklePosition)-centre;
+                    local.x += local.y*lerp(-0.45,0.45,scatter.w);
+                    float2 radius = float2(lerp(0.045,0.095,scatter.z),lerp(0.014,0.027,scatter.w));
+                    float ellipse = length(local/radius);
+                    // Differentiate the continuous coordinates, not the cell-local distance:
+                    // neighbour cells have different centres and must not draw bright seams.
+                    float sparkleAA = max(0.06,0.6*max(length(ddx(sparklePosition)/radius),length(ddy(sparklePosition)/radius)));
+                    float glintShape = (1-smoothstep(max(0,1-sparkleAA),1+sparkleAA,ellipse))
+                        /max(1,sparkleAA);
+                    float life = smoothstep(-0.25,0.5,sin(time*0.6+scatter.w*TWO_PI));
+                    float selection = step(0.86,scatter.z);
+                    float glint = glintShape*life*selection*_SurfaceGlintStrength;
+                    float highlight = dot(reflect(-sun.direction,reflectionNormal),view);
+                    float sunEnvelope = smoothstep(0.9,0.995,highlight);
+                    glint *= lerp(0.75,1,sunEnvelope)*(1-smoothstep(40,95,distance(_WorldSpaceCameraPos,input.positionWS)));
+                    float crest = smoothstep(0.4,0.75,height/max(_WaveHeight*1.6,0.01)+(broad.x-0.5)*0.35);
+                    color = lerp(color,_CrestColor.rgb,glint*crest*_CrestStrength*0.35);
+                    color = lerp(color,half3(0.94,0.99,0.98),saturate(glint)*sun.shadowAttenuation*saturate(sun.distanceAttenuation));
 
-                    float crest = smoothstep(0.43, 0.72, height / max(_WaveHeight * 1.6, 0.01) + (broad.x - 0.5) * 0.7);
-                    float crestWidth = halfWidth * 2.5;
-                    float crestStreak = (1 - smoothstep(max(0, crestWidth - contourAA), crestWidth + contourAA, contourDistance))
-                        * crestWidth / (crestWidth + contourAA);
-                    color = lerp(color, _CrestColor.rgb, crest * crestStreak * packet * resolvedDetail
-                        * _CrestStrength * lerp(1, 0.16, distant));
-
-                    float highlight = dot(reflect(-sun.direction, reflectionNormal), view);
-                    // Sun alignment controls brightness, while the thin contours define shape.
-                    // Subpixel strokes lose energy rather than expanding into distant blobs.
-                    float sunEnvelope = smoothstep(0.94, 0.992, highlight);
-                    float glint = sunEnvelope * streak * lerp(0.7, 1, broad.x) * lerp(1, 0.7, distant);
-                    color = lerp(color, half3(0.93, 0.99, 1), saturate(glint) * sun.shadowAttenuation * saturate(sun.distanceAttenuation));
-
-                    // Sloping ground gets the moving wash below. Walls and explicit object
-                    // footprints retain their narrow contact foam instead of a static beach rim.
-                    float contact = lerp(depth, 10000, step(0.5, shoreReceiver));
-                    float margin = _FoamWidth * 1.4;
-                    if (_FoamContactCount > 0 && all(input.positionWS.xz > _FoamContactBounds.xy - margin) &&
-                        all(input.positionWS.xz < _FoamContactBounds.zw + margin))
-                    {
-                        [loop] for (int i = 0; i < _FoamContactCount; i++)
-                        {
-                            float2 delta = input.positionWS.xz - _FoamContacts[i].xy;
-                            float radius = _FoamContacts[i].z;
-                            // A narrow annulus, not a filled disc under the whole footprint.
-                            if (all(abs(delta) < radius + margin)) contact = min(contact, abs(length(delta) - radius));
-                        }
-                    }
-                    float foam = 0;
+                    float contact = lerp(depth,10000,step(0.5,shoreReceiver));
+                    float margin = _FoamWidth*1.9;
+                    float objectReach = max(margin,_ShoreFoamWidth*1.8);
+                    float objectDistance, objectReceiver, analyticReceiver;
+                    WaterObjectContacts(input.positionWS,receiver,objectReach,objectDistance,objectReceiver,analyticReceiver);
+                    // Depth-only meshes use their rendered tangent plane, never a bounding circle.
+                    if (analyticReceiver>0.5) contact=objectDistance;
+                    else if (objectReceiver>0.5) contact=shoreDistance;
+                    if (objectDistance<objectReach) contact=objectDistance;
+                    float objectZone=max(objectReceiver,1-smoothstep(objectReach*0.8,objectReach,objectDistance));
+                    shoreReceiver*=1-objectZone;
+                    // Bound antialiasing before branching: a jump in depth/contact identity must
+                    // not widen the white rim into a second screen-space aura.
+                    float contactAA=clamp(fwidth(contact),0.002,max(0.002,min(_FoamWidth*0.15,0.04)));
+                    float foam = 0, contactUnderlay = 0;
                     if (contact < margin && _FoamStrength > 0)
                     {
                         half4 pattern = WaterPattern(input.positionWS.xz * _FoamScale + float2(0.018, -0.012) * time * _FoamSpeed);
-                        float width = _FoamWidth * lerp(0.65, 1.2, pattern.g);
-                        float band = 1 - smoothstep(width * 0.15, width, contact);
-                        float wave = sin(dot(input.positionWS.xz, float2(0.8, 0.6)) * (TWO_PI / max(_WaveLength, 0.5)) + time * 1.2);
-                        float coverage = band * lerp(0.42, 0.88, wave * 0.5 + 0.5);
-                        float noise = pattern.g * 0.65 + pattern.a * 0.35;
-                        float threshold = lerp(0.74, 0.28, coverage);
-                        float aa = max(fwidth(noise), 0.025);
-                        foam = smoothstep(threshold - aa, threshold + aa, noise)
-                            * smoothstep(0.025, 0.18, coverage) * _FoamStrength;
-                        foam *= lerp(0.85, 1, pattern.b);
+                        float wave = sin(dot(input.positionWS.xz,float2(0.8,0.6))*(TWO_PI/max(_WaveLength,0.5))+time*1.2);
+                        float jagged = (pattern.g-0.5)*_FoamWidth*0.25;
+                        float rimWidth = _FoamWidth*lerp(0.22,0.38,pattern.a)*lerp(0.9,1.1,wave*0.5+0.5);
+                        float edgeAA = contactAA;
+                        float rim = 1-smoothstep(rimWidth-edgeAA,rimWidth+edgeAA,contact+jagged);
+                        float outer = 1-smoothstep(_FoamWidth*0.35,_FoamWidth*1.25,contact);
+                        float flecks = smoothstep(0.64,0.75,pattern.g*0.65+pattern.a*0.35)*outer;
+                        foam = saturate(max(rim*_ContactRimStrength,flecks*0.45)*_FoamStrength);
+                        contactUnderlay = (1-smoothstep(_FoamWidth*0.35,_FoamWidth*1.9,contact))
+                            *_ContactRimStrength*0.22;
+
                     }
-                    float shoreFoam = 0;
+                    float shoreFoam = 0, shoreUnderlay = 0;
                     if (shoreReceiver > 0 && shoreDistance < _ShoreFoamWidth * 1.25 && _ShoreFoamStrength > 0)
                     {
                         float phase = dot(input.positionWS.xz, float2(0.8, 0.6)) * (TWO_PI / max(_WaveLength, 0.5))
@@ -303,8 +290,11 @@ Shader "ShadersAndSystems/Water Toon"
                         float aa = max(fwidth(noise), 0.025);
                         float flecks = smoothstep(threshold - aa, threshold + aa, noise);
                         float reach = 1 - smoothstep(_ShoreFoamWidth, _ShoreFoamWidth * 1.2, shoreDistance);
-                        shoreFoam = flecks * smoothstep(0.025, 0.18, coverage) * reach * shoreReceiver
-                            * _ShoreFoamStrength * saturate(_WaveHeight * 10);
+                        float movingRim = frontBand*lerp(0.5,0.95,incoming)*_ContactRimStrength;
+                        shoreFoam = max(movingRim,flecks*smoothstep(0.025,0.18,coverage)*0.72)
+                            *reach*shoreReceiver*_ShoreFoamStrength*saturate(_WaveHeight*10);
+                        shoreUnderlay = (1-smoothstep(0,_ShoreFoamWidth*1.2,shoreDistance))
+                            *shoreReceiver*_ContactRimStrength*0.16;
                     }
                     float wake = 0;
                     if (wakeFoam > 0.025)
@@ -317,6 +307,9 @@ Shader "ShadersAndSystems/Water Toon"
                         float aa = max(fwidth(noise), 0.025);
                         wake = smoothstep(threshold - aa, threshold + aa, noise) * smoothstep(0.025, 0.16, coverage);
                     }
+                    // A restrained, palette-derived underlay separates the white rim from the
+                    // water, like a painted contact shadow; it needs no extra scene samples.
+                    color = lerp(color,lerp(_MiddleColor.rgb,_DeepColor.rgb,0.25),max(contactUnderlay,shoreUnderlay));
                     color = lerp(color, half3(0.94, 0.99, 0.98), max(max(foam, shoreFoam), wake));
                 }
                 else

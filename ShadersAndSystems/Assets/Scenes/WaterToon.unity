@@ -260,7 +260,7 @@ Transform:
   m_GameObject: {fileID: 30273787}
   serializedVersion: 2
   m_LocalRotation: {x: -0.9185588, y: 0.17677689, z: 0.17677626, w: -0.30618608}
-  m_LocalPosition: {x: 36.63036, y: -1.2858645, z: 2.2435427}
+  m_LocalPosition: {x: 37.31, y: -0.5, z: 3.42}
   m_LocalScale: {x: 3.7419097, y: 2.4946065, z: 2.993528}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -335,6 +335,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &30273792
 SphereCollider:
@@ -461,6 +462,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &88002650
 SphereCollider:
@@ -699,6 +701,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &132522274
 SphereCollider:
@@ -825,6 +828,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &137732152
 SphereCollider:
@@ -951,6 +955,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &170682702
 SphereCollider:
@@ -1111,6 +1116,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &210591392
 SphereCollider:
@@ -1237,6 +1243,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 0
 --- !u!136 &214636693
 CapsuleCollider:
@@ -1365,6 +1372,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 0
 --- !u!136 &261015110
 CapsuleCollider:
@@ -1717,6 +1725,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &380641145
 SphereCollider:
@@ -1955,6 +1964,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &465965455
 SphereCollider:
@@ -2261,6 +2271,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &526201711
 SphereCollider:
@@ -2387,6 +2398,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &534216418
 SphereCollider:
@@ -2513,6 +2525,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &552090235
 SphereCollider:
@@ -2639,6 +2652,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &555552806
 SphereCollider:
@@ -2765,6 +2779,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 0
 --- !u!136 &573137081
 CapsuleCollider:
@@ -3117,6 +3132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 0
 --- !u!136 &663949243
 CapsuleCollider:
@@ -3245,6 +3261,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &698578559
 SphereCollider:
@@ -8555,6 +8572,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &797747858
 SphereCollider:
@@ -8681,6 +8699,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 0
 --- !u!136 &811570878
 CapsuleCollider:
@@ -8953,6 +8972,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &830782526
 SphereCollider:
@@ -9079,6 +9099,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &872317134
 SphereCollider:
@@ -9205,6 +9226,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &902072130
 SphereCollider:
@@ -9421,6 +9443,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1006485046
 SphereCollider:
@@ -9547,6 +9570,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1016736991
 SphereCollider:
@@ -9673,6 +9697,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 0
 --- !u!136 &1030934569
 CapsuleCollider:
@@ -9913,6 +9938,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1118286381
 SphereCollider:
@@ -10263,6 +10289,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1200036958
 SphereCollider:
@@ -10421,6 +10448,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!23 &1239235841
 MeshRenderer:
@@ -10784,6 +10812,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1269983217
 SphereCollider:
@@ -10910,6 +10939,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1287078513
 SphereCollider:
@@ -11275,6 +11305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1314259648
 SphereCollider:
@@ -11401,6 +11432,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 0
 --- !u!136 &1321506269
 CapsuleCollider:
@@ -11584,6 +11616,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 0
 --- !u!23 &1430136572
 MeshRenderer:
@@ -11970,6 +12003,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1485569382
 SphereCollider:
@@ -12096,6 +12130,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1491138514
 SphereCollider:
@@ -12334,6 +12369,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1522471333
 SphereCollider:
@@ -12460,6 +12496,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1525462888
 SphereCollider:
@@ -12586,6 +12623,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1530437349
 SphereCollider:
@@ -12712,6 +12750,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1592761143
 SphereCollider:
@@ -13189,6 +13228,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 0
 --- !u!136 &1677985727
 CapsuleCollider:
@@ -13317,6 +13357,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 0
 --- !u!136 &1703867778
 CapsuleCollider:
@@ -13557,6 +13598,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1764116470
 SphereCollider:
@@ -13683,6 +13725,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1767427406
 SphereCollider:
@@ -13809,6 +13852,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1773374168
 SphereCollider:
@@ -13935,6 +13979,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1783486277
 SphereCollider:
@@ -14061,6 +14106,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1827880973
 SphereCollider:
@@ -14256,6 +14302,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 0
 --- !u!23 &1841132583
 MeshRenderer:
@@ -14669,6 +14716,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &1980269307
 SphereCollider:
@@ -14795,6 +14843,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 0
 --- !u!136 &1983066975
 CapsuleCollider:
@@ -14923,6 +14972,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &2004704034
 SphereCollider:
@@ -15049,6 +15099,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &2029817748
 SphereCollider:
@@ -15085,7 +15136,7 @@ GameObject:
   - component: {fileID: 2034798317}
   - component: {fileID: 2034798318}
   m_Layer: 0
-  m_Name: Shore rock
+  m_Name: Shore rockTest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15100,7 +15151,7 @@ Transform:
   m_GameObject: {fileID: 2034798313}
   serializedVersion: 2
   m_LocalRotation: {x: 0.35697737, y: 0.50824237, z: 0.00035989285, w: 0.78374535}
-  m_LocalPosition: {x: 26.650747, y: 0.007632252, z: 2.1530263}
+  m_LocalPosition: {x: 26.5, y: -0.61, z: 1.18}
   m_LocalScale: {x: 4.1643248, y: 2.7762165, z: 3.33146}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -15175,6 +15226,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &2034798318
 SphereCollider:
@@ -15301,6 +15353,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f20fec700678467ca8c3a244a8aabca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Water.WaterFoamContact
+  shape: 0
   spherical: 1
 --- !u!135 &2061486409
 SphereCollider:

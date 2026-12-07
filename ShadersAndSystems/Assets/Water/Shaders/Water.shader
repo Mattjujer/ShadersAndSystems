@@ -69,8 +69,10 @@ Shader "ShadersAndSystems/Water"
                 float _WaveHeight, _WaveLength, _WaveSpeed, _WaterTime;
                 float _UnderwaterDensity, _UnderwaterBrightness, _UnderwaterSkyBlur;
                 float4 _FoamContacts[16], _FoamContactBounds;
+                float4 _FoamContactLocalX[16], _FoamContactLocalY[16], _FoamContactLocalZ[16], _FoamContactVertical[16];
                 int _FoamContactCount;
             CBUFFER_END
+            #include "WaterContacts.hlsl"
 
             struct Attributes
             {
@@ -223,18 +225,10 @@ Shader "ShadersAndSystems/Water"
                     // Vertical separation keeps the contact band stable as the view angle changes.
                     float verticalContact = contactEyeThickness * abs(view.y) * rayScale;
                     float margin = _FoamWidth * 1.4;
-                    // Bound the work to the region containing the 16 nearest waterline contacts.
-                    if (_FoamContactCount > 0 && all(input.positionWS.xz > _FoamContactBounds.xy - margin) &&
-                        all(input.positionWS.xz < _FoamContactBounds.zw + margin))
-                    {
-                        [loop] for (int i = 0; i < _FoamContactCount; i++)
-                        {
-                            float2 delta = input.positionWS.xz - _FoamContacts[i].xy;
-                            float radius = _FoamContacts[i].z;
-                            if (all(abs(delta) < radius + margin))
-                                verticalContact = min(verticalContact, max(0, length(delta) - radius));
-                        }
-                    }
+                    float3 foamReceiver=input.positionWS-view*contactEyeThickness*rayScale;
+                    float objectDistance, objectReceiver, analyticReceiver;
+                    WaterObjectContacts(input.positionWS,foamReceiver,margin*1.5,objectDistance,objectReceiver,analyticReceiver);
+                    if (analyticReceiver>0.5 || objectDistance<margin*1.5) verticalContact=objectDistance;
                     // Only sample foam detail near intersections; open water skips these lookups.
                     if (verticalContact < _FoamWidth * 1.4)
                     {

@@ -34,6 +34,8 @@ namespace ShadersAndSystems.Water
         Mesh generatedMesh;
         MaterialPropertyBlock properties;
         readonly Vector4[] foamContacts = new Vector4[16];
+        readonly Vector4[] foamContactLocalX = new Vector4[16], foamContactLocalY = new Vector4[16],
+            foamContactLocalZ = new Vector4[16], foamContactVertical = new Vector4[16];
         readonly float[] foamContactDistances = new float[16];
         readonly Vector4[] ripplePool = new Vector4[MaxRipples];
         readonly Vector4[] visibleRipples = new Vector4[MaxRipples];
@@ -96,9 +98,13 @@ namespace ShadersAndSystems.Water
             properties.SetFloat(WaterTime, SimulationTime);
             var camera = Camera.main;
             int count = WaterFoamContact.FillNearest(this, camera ? camera.transform.position : transform.position,
-                foamContacts, foamContactDistances);
+                foamContacts, foamContactDistances,foamContactLocalX,foamContactLocalY,foamContactLocalZ,foamContactVertical);
             properties.SetInt("_FoamContactCount", count);
             properties.SetVectorArray("_FoamContacts", foamContacts);
+            properties.SetVectorArray("_FoamContactLocalX",foamContactLocalX);
+            properties.SetVectorArray("_FoamContactLocalY",foamContactLocalY);
+            properties.SetVectorArray("_FoamContactLocalZ",foamContactLocalZ);
+            properties.SetVectorArray("_FoamContactVertical",foamContactVertical);
             Vector4 contactBounds = new Vector4(float.MaxValue, float.MaxValue, float.MinValue, float.MinValue);
             for (int i = 0; i < count; i++)
             {

@@ -23,6 +23,9 @@ namespace ShadersAndSystems.Water.Editor
             material.SetColor("_CrestColor", new Color(0.54f, 0.94f, 0.96f));
             material.SetColor("_UnderwaterColor", new Color(0.12f, 0.43f, 0.57f));
             material.SetFloat("_CrestStrength", 0.35f);
+            material.SetFloat("_SurfaceGlintStrength", 0.85f);
+            material.SetFloat("_ContactRimStrength", 0.85f);
+            material.SetFloat("_DepthBlend", 0.8f);
             material.SetFloat("_ReflectionStrength", 0.14f);
             material.SetFloat("_Transparency", 0.12f);
             material.SetFloat("_FoamWidth", 0.42f);
