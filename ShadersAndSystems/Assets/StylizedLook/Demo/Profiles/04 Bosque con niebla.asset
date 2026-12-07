@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e8eba8a44e7d4ade85c9593dadabfb3, type: 3}
+  m_Name: 04 Bosque con niebla
+  m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.Look.StylizedLookProfile
+  displayName: Bosque con niebla
+  notes: Luz difusa y suave, niebla baja sobre el agua, paleta desaturada y contornos
+    de color.
+  sunColor: {r: 0.92, g: 0.95, b: 0.92, a: 1}
+  sunIntensity: 0.95
+  sunElevation: 58
+  sunAzimuth: 70
+  shadowRamp:
+    serializedVersion: 2
+    key0: {r: 0, g: 0, b: 0, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 20971
+    ctime1: 47185
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  shadowColor: {r: 0.58, g: 0.66, b: 0.7, a: 1}
+  castShadowStrength: 0.5
+  ambientSky: {r: 0.6, g: 0.68, b: 0.72, a: 1}
+  ambientEquator: {r: 0.55, g: 0.6, b: 0.58, a: 1}
+  ambientGround: {r: 0.34, g: 0.36, b: 0.3, a: 1}
+  ambientIntensity: 0.6
+  rimColor: {r: 0.9, g: 0.96, b: 0.94, a: 1}
+  rimStrength: 0.25
+  rimWidth: 0.25
+  rimSoftness: 0.1
+  rimOnLitSide: 0.5
+  specularColor: {r: 1, g: 1, b: 1, a: 1}
+  specularStrength: 0.1
+  specularSize: 0.2
+  specularSoftness: 0.08
+  fogEnabled: 1
+  fogNearColor: {r: 0.78, g: 0.84, b: 0.84, a: 1}
+  fogFarColor: {r: 0.72, g: 0.88, b: 0.97, a: 1}
+  fogFarFromHorizon: 1
+  fogStart: 9
+  fogEnd: 120
+  fogMaxOpacity: 0.92
+  fogCurve: 0.9
+  heightFogColor: {r: 0.86, g: 0.9, b: 0.9, a: 1}
+  heightFogBase: 0.6
+  heightFogFalloff: 4.5
+  heightFogOpacity: 0.55
+  heightFogDistance: 18
+  outlineColor: {r: 0.3, g: 0.34, b: 0.34, a: 1}
+  outlineWidth: 1.1
+  outlineUsesAlbedo: 0.85
+  outlineFadeStart: 15
+  outlineFadeEnd: 70
+  skyMaterial: {fileID: 2100000, guid: 332b1c521ca804052a843ce30081de3e, type: 2}
+  skyZenith: {r: 0.56, g: 0.66, b: 0.73, a: 1}
+  skyHorizon: {r: 0.83, g: 0.88, b: 0.87, a: 1}
+  skyGround: {r: 0.72, g: 0.77, b: 0.76, a: 1}
+  cloudLight: {r: 0.93, g: 0.95, b: 0.96, a: 1}
+  cloudShadow: {r: 0.62, g: 0.69, b: 0.75, a: 1}
+  sunDiscColor: {r: 1, g: 0.98, b: 0.92, a: 1}
+  sunDiscVisibility: 0.2
+  cloudCoverage: 0.8
+  cloudAmount: 1
+  wind: {x: 1, y: 0.6}
+  practicalLights: 0.3
+  practicalColor: {r: 1, g: 0.82, b: 0.55, a: 1}
+  postExposure: 0.05
+  contrast: -12
+  saturation: -18
+  colorFilter: {r: 0.96, g: 1, b: 0.98, a: 1}
+  bloomIntensity: 0.1
+  bloomThreshold: 1.2
+  vignette: 0.1
+  vignetteColor: {r: 0.2, g: 0.24, b: 0.24, a: 1}
