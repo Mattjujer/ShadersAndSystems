@@ -56,6 +56,14 @@ half3 LookApplyFog(half3 color, float3 positionWS)
     return color;
 }
 
+// Distance fog opacity only (0..1). Additive effects fade by this instead of mixing in fog color.
+float LookFogAmount(float3 positionWS)
+{
+    if (!LookReady()) return 0;
+    float d = saturate((distance(positionWS, _WorldSpaceCameraPos) - _LookFogParams.x) / (_LookFogParams.y - _LookFogParams.x));
+    return pow(d, max(_LookFogParams.w, 0.05)) * _LookFogParams.z;
+}
+
 half3 LookDebugValue(half3 color)
 {
     if (_LookDebugView > 1.5 && _LookDebugView < 2.5) return dot(color, half3(0.2126, 0.7152, 0.0722)).xxx;

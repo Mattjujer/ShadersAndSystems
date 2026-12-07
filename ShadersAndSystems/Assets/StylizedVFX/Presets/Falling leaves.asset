@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84bbf5487fa02412ba976877674cf6fd, type: 3}
+  m_Name: Falling leaves
+  m_EditorClassIdentifier: Assembly-CSharp::ShadersAndSystems.VFX.StylizedParticlePreset
+  displayName: Hojas cayendo
+  notes: Hojas iluminadas que caen girando y flotan con la turbulencia.
+  material: {fileID: 2100000, guid: 6810f6e93ab3f4929982c2cf5d390ee3, type: 2}
+  rate: 5
+  burst: 0
+  maxParticles: 120
+  lifetime: {x: 7, y: 10}
+  loop: 1
+  prewarm: 1
+  shape: 2
+  emitUpward: 0
+  radius: 0.3
+  coneAngle: 12
+  boxSize: {x: 40, y: 1, z: 36}
+  speed: {x: 0, y: 0.1}
+  gravity: 0.04
+  wind: {x: 0.12, y: 0, z: 0.05}
+  drag: 0.9
+  turbulence: 0.7
+  turbulenceFrequency: 0.35
+  size: {x: 0.22, y: 0.32}
+  sizeOverLife:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  randomRotation: 1
+  spin: {x: -160, y: 160}
+  colorA: {r: 0.45, g: 0.72, b: 0.3, a: 1}
+  colorB: {r: 0.95, g: 0.72, b: 0.25, a: 1}
+  colorOverLife:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 0}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 1}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 5243
+    atime2: 55705
+    atime3: 65535
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 4
+  stretched: 0
+  stretch: 0.15
+  followPracticalLights: 0
+  followSunlight: 0

@@ -375,7 +375,8 @@ namespace ShadersAndSystems.Look.Editor
 
         // ------------------------------------------------------------------ meshes
 
-        static float Height(float x, float z)
+        /// <summary>Island ground height; other demo builders use it to place props.</summary>
+        public static float Height(float x, float z)
         {
             float r = new Vector2(x - 1, z * 0.85f - 1).magnitude;
             float edge = 30 + 3.5f * Mathf.Sin(Mathf.Atan2(z, x) * 3 + 0.6f) + 2 * Mathf.Sin(Mathf.Atan2(z, x) * 7);
