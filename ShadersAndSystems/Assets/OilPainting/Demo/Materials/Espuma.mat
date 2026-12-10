@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Espuma
+  m_Shader: {fileID: 4800000, guid: be2ff691784bb47a1b364bd0b16e19e6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BrushMap:
+        m_Texture: {fileID: 2800000, guid: da48f410e0f9c4a69b5de29616e42a43, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BrushRelief:
+        m_Texture: {fileID: 2800000, guid: ce89283036e82413e9b28770269bdaa8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AngleVariation: 0.65
+    - _BakedBrush: 1
+    - _Bristles: 0.45
+    - _BrushAngle: 0
+    - _BrushLength: 1.15
+    - _BrushScale: 0.6
+    - _Canvas: 0.1
+    - _DryBrush: 0.26
+    - _Gloss: 0.25
+    - _Impasto: 0.85
+    - _PaintVariation: 0.3
+    - _Pastel: 0.2
+    - _Specular: 0.19
+    - _StepSoftness: 1
+    - _TemperatureVariation: 0.32
+    - _Unlit: 0.5
+    - _ValueSteps: 8
+    - _VertexColor: 0
+    - _Wrap: 0.25
+    m_Colors:
+    - _BaseColor: {r: 0.8235294, g: 0.8352941, b: 0.7607843, a: 1}
+    - _LightColor: {r: 1, g: 0.9411765, b: 0.827451, a: 1}
+    - _ShadowColor: {r: 0.54509807, g: 0.50980395, b: 0.6431373, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
