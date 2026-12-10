@@ -58,6 +58,7 @@ namespace ShadersAndSystems.Cyberpunk.Editor
             reflection.transform.position = Vector3.zero;
             var ambience = new GameObject("Cyberpunk / animated practical lights").AddComponent<CyberpunkAmbience>();
             ambience.flickeringLights = practicals.ToArray();
+            NeonSignIntegration.InstallInScene();
             var profile = CreatePost();
             var volume = new GameObject("Night grade / bloom and tonemapping").AddComponent<Volume>();
             volume.isGlobal = true; volume.priority = 20; volume.sharedProfile = profile;

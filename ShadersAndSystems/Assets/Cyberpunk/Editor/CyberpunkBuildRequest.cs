@@ -19,6 +19,14 @@ namespace ShadersAndSystems.Cyberpunk.Editor
             try
             {
                 if (command == "build") { CyberpunkDemoBuilder.Build(); CyberpunkValidation.ValidateAndCapture(); }
+                else if (command == "neon") { NeonSignIntegration.InstallAndSave(); NeonSignValidation.ValidateAndCapture(); }
+                else if (command == "reload-neon")
+                {
+                    if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().isDirty) throw new InvalidOperationException("Save the scene before reloading neon validation.");
+                    UnityEditor.SceneManagement.EditorSceneManager.OpenScene(CyberpunkDemoBuilder.ScenePath);
+                    NeonSignValidation.ValidateAndCapture();
+                }
+                else if (command == "validate-neon") NeonSignValidation.ValidateAndCapture();
                 else if (command == "play") CyberpunkPlayValidation.Start();
                 else if (command == "capture") CyberpunkValidation.ValidateAndCapture();
             }
